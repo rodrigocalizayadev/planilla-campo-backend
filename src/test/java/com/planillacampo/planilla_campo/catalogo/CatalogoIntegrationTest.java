@@ -29,6 +29,7 @@ import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -82,7 +83,7 @@ class CatalogoIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenidoA = (java.util.List<?>) paginaA.get("content");
+        var contenidoA = (List<?>) paginaA.get("content");
         assertThat(contenidoA).hasSize(1);
     }
 
@@ -138,7 +139,7 @@ class CatalogoIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenido = (java.util.List<?>) pagina.get("content");
+        var contenido = (List<?>) pagina.get("content");
         assertThat(contenido).hasSize(1);
     }
 
@@ -154,7 +155,7 @@ class CatalogoIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenidoB = (java.util.List<?>) paginaB.get("content");
+        var contenidoB = (List<?>) paginaB.get("content");
         assertThat(contenidoB).isEmpty();
     }
 
@@ -193,7 +194,7 @@ class CatalogoIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenidoA = (java.util.List<?>) paginaA.get("content");
+        var contenidoA = (List<?>) paginaA.get("content");
         assertThat(contenidoA).hasSize(1);
     }
 

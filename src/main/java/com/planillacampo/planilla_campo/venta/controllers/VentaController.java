@@ -13,6 +13,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import java.math.BigDecimal;
 
 @RestController
 public class VentaController {
@@ -73,7 +74,7 @@ public class VentaController {
     @GetMapping("/api/lote-campanias/{id}/margen")
     public MargenResponse margen(@AuthenticationPrincipal Usuario usuario,
                                  @PathVariable Long id,
-                                 @RequestParam(required = false) java.math.BigDecimal cotizacionActual) {
+                                 @RequestParam(required = false) BigDecimal cotizacionActual) {
         return margenService.calcular(usuario, id, cotizacionActual);
     }
 }

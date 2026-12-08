@@ -41,6 +41,8 @@ import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -488,7 +490,7 @@ class CampaniaIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenido = (java.util.List<Map<String, Object>>) tareasPagina.get("content");
+        var contenido = (List<Map<String, Object>>) tareasPagina.get("content");
         assertThat(contenido).hasSize(1);
 
         @SuppressWarnings("unchecked")
@@ -514,7 +516,7 @@ class CampaniaIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenidoA = (java.util.List<?>) paginaA.get("content");
+        var contenidoA = (List<?>) paginaA.get("content");
         assertThat(contenidoA).hasSize(1);
 
         var paginaB = client.get()
@@ -524,7 +526,7 @@ class CampaniaIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenidoB = (java.util.List<?>) paginaB.get("content");
+        var contenidoB = (List<?>) paginaB.get("content");
         assertThat(contenidoB).hasSize(1);
     }
 
@@ -669,7 +671,7 @@ class CampaniaIntegrationTest extends IntegrationTestBase {
     }
 
     private void cargarCostoIndirecto(String token, Long campaniaId, Monto importe) {
-        var body = new java.util.HashMap<String, Object>();
+        var body = new HashMap<String, Object>();
         body.put("concepto", "Canon");
         body.put("fecha", "2025-09-01");
         body.put("criterioProrrateo", "POR_HA");
@@ -872,7 +874,7 @@ class CampaniaIntegrationTest extends IntegrationTestBase {
 
         cerrar(tokenA, campania.id());
 
-        var body = new java.util.HashMap<String, Object>();
+        var body = new HashMap<String, Object>();
         body.put("concepto", "Canon de riego");
         body.put("fecha", "2025-09-01");
         body.put("criterioProrrateo", "POR_HA");
@@ -934,7 +936,7 @@ class CampaniaIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenido = (java.util.List<Map<String, Object>>) pagina.get("content");
+        var contenido = (List<Map<String, Object>>) pagina.get("content");
 
         assertThat(contenido).hasSize(3);
 

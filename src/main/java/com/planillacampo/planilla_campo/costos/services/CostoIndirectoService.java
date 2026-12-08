@@ -25,6 +25,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CostoIndirectoService {
@@ -207,7 +208,7 @@ public class CostoIndirectoService {
 
         // Construir mapa loteCampaniaId → LoteCampania
         var mapLotes = lotesCampania.stream()
-                .collect(java.util.stream.Collectors.toMap(LoteCampania::getId, lc -> lc));
+                .collect(Collectors.toMap(LoteCampania::getId, lc -> lc));
 
         List<CostoIndirectoParte> partes = new ArrayList<>();
         for (ParteManualRequest pr : partesRequest) {
