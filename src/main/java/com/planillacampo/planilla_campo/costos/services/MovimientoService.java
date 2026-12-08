@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -124,7 +125,7 @@ public class MovimientoService {
         int i = 0;
         TipoMovimiento tipo   = TipoMovimiento.valueOf((String) r[i++]);
         Long id               = ((Number) r[i++]).longValue();
-        LocalDate fecha       = r[i] instanceof java.sql.Date d ? d.toLocalDate() : (LocalDate) r[i]; i++;
+        LocalDate fecha       = r[i] instanceof Date d ? d.toLocalDate() : (LocalDate) r[i]; i++;
         String descripcion    = (String) r[i++];
         String modoCostoStr   = (String) r[i++];
         BigDecimal cantidad   = r[i] != null ? new BigDecimal(r[i].toString()) : null; i++;

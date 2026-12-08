@@ -45,6 +45,7 @@ import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashMap;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -694,7 +695,7 @@ class VentaIntegrationTest extends IntegrationTestBase {
 
     private void cargarCostoIndirecto(Long campaniaId, String concepto, Monto importe) {
         // Prorrateo POR_HA sin lote específico
-        var body = new java.util.HashMap<String, Object>();
+        var body = new HashMap<String, Object>();
         body.put("concepto", concepto);
         body.put("fecha", "2025-09-01");
         body.put("criterioProrrateo", "POR_HA");

@@ -26,6 +26,7 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -162,7 +163,7 @@ class CosechaIntegrationTest extends IntegrationTestBase {
         assertThat(desglose.rendimientoPorHa()).isEqualByComparingTo("3280.00");
 
         // tasaDescarte = 600 / 9840 (redondeado a 4 decimales HALF_UP)
-        BigDecimal tasaEsperada = new BigDecimal("600").divide(new BigDecimal("9840"), 4, java.math.RoundingMode.HALF_UP);
+        BigDecimal tasaEsperada = new BigDecimal("600").divide(new BigDecimal("9840"), 4, RoundingMode.HALF_UP);
         assertThat(desglose.tasaDescarte()).isEqualByComparingTo(tasaEsperada);
 
         // Verificamos también que hay 8 registros en el repositorio

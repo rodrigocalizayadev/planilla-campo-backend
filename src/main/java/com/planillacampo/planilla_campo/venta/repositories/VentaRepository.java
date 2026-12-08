@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 public interface VentaRepository extends JpaRepository<Venta, Long> {
 
@@ -64,8 +65,8 @@ public interface VentaRepository extends JpaRepository<Venta, Long> {
             WHERE v.id = :id
               AND v.loteCampania.campania.establecimiento.id = :establecimientoId
             """)
-    java.util.Optional<Venta> findByIdAndEstablecimientoId(@Param("id") Long id,
-                                                            @Param("establecimientoId") Long establecimientoId);
+    Optional<Venta> findByIdAndEstablecimientoId(@Param("id") Long id,
+                                                 @Param("establecimientoId") Long establecimientoId);
 
     /** Suma de importe neto LIQUIDADAS para un lote-campaña, en USD. Para reportes. */
     @Query("""

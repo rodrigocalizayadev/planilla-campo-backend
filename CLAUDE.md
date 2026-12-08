@@ -305,6 +305,28 @@ Estas no se negocian. Si algo en el código las viola, es un bug.
 - No calcular el margen ignorando entregas sin liquidar (ver `docs/reglas-calculo.md` §7).
 - No promediar indicadores por hectárea entre lotes: se recalculan sobre totales.
 
+### Imports
+
+- **No usar nombres totalmente calificados en línea** (`java.util.List`,
+  `java.math.RoundingMode`, `org.springframework.http.HttpStatus`...). Todo tipo se
+  importa al principio del archivo y se usa por su nombre simple.
+- Única excepción: un choque real de nombres entre dos tipos usados en el mismo
+  archivo (por ejemplo `java.util.Date` y `java.sql.Date`). En ese caso se importa
+  uno y el otro va calificado.
+
+  ```java
+  // MAL
+  java.util.Optional<Venta> findByIdAndEstablecimientoId(Long id, Long establecimientoId);
+  var contenido = (java.util.List<?>) pagina.get("content");
+
+  // BIEN
+  import java.util.List;
+  import java.util.Optional;
+
+  Optional<Venta> findByIdAndEstablecimientoId(Long id, Long establecimientoId);
+  var contenido = (List<?>) pagina.get("content");
+  ```
+
 ### Anotaciones repetibles
 
 - **No usar el contenedor `@AttributeOverrides({...})`**: `@AttributeOverride` es

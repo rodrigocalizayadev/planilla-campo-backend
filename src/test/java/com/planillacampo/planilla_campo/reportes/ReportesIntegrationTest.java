@@ -44,7 +44,10 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -123,7 +126,7 @@ class ReportesIntegrationTest extends IntegrationTestBase {
 
         // El costoPorHa de campaña (60.000) difiere del promedio de individuales (75.000)
         BigDecimal promedio = resumenA.costoPorHaUsd().add(resumenB.costoPorHaUsd())
-                .divide(new BigDecimal("2"), 2, java.math.RoundingMode.HALF_UP);
+                .divide(new BigDecimal("2"), 2, RoundingMode.HALF_UP);
         assertThat(resumen.costoPorHaCampaniaUsd())
                 .isNotEqualByComparingTo(promedio)
                 .isEqualByComparingTo("60000");
@@ -209,7 +212,7 @@ class ReportesIntegrationTest extends IntegrationTestBase {
         cargarInsumo(lc2.id(), insumo.id(), new BigDecimal("3"), monto("100000"), UnidadMedida.KG);
 
         ComparativaResponse comparativa = obtenerComparativa("Cebolla",
-                java.util.List.of(camp1.id(), camp2.id()));
+                List.of(camp1.id(), camp2.id()));
 
         assertThat(comparativa.nombreCultivo()).isEqualTo("Cebolla");
         assertThat(comparativa.campanias()).hasSize(2);
@@ -272,7 +275,7 @@ class ReportesIntegrationTest extends IntegrationTestBase {
         venderPrecioCerrado(lcA.id(), comprador.id(), new BigDecimal("500"), monto("1000"));
         venderPrecioCerrado(lcC.id(), comprador.id(), new BigDecimal("1000"), monto("1000"));
 
-        ComparativaResponse comparativa = obtenerComparativa("Cebolla", java.util.List.of(campania.id()));
+        ComparativaResponse comparativa = obtenerComparativa("Cebolla", List.of(campania.id()));
 
         assertThat(comparativa.campanias()).hasSize(1);
         var fila = comparativa.campanias().get(0);
@@ -437,8 +440,8 @@ class ReportesIntegrationTest extends IntegrationTestBase {
                 .retrieve().body(CostosPorRubroResponse.class);
     }
 
-    private ComparativaResponse obtenerComparativa(String cultivo, java.util.List<Long> campanias) {
-        String ids = campanias.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(","));
+    private ComparativaResponse obtenerComparativa(String cultivo, List<Long> campanias) {
+        String ids = campanias.stream().map(String::valueOf).collect(Collectors.joining(","));
         return client.get()
                 .uri("/api/reportes/comparativa?cultivo=" + cultivo + "&campanias=" + ids)
                 .header("Authorization", "Bearer " + token)

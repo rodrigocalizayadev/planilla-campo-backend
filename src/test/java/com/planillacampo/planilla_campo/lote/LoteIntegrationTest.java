@@ -15,6 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -85,7 +86,7 @@ class LoteIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenidoA = (java.util.List<?>) paginaA.get("content");
+        var contenidoA = (List<?>) paginaA.get("content");
         assertThat(contenidoA).hasSize(1);
 
         // Usuario B solo ve su lote
@@ -96,7 +97,7 @@ class LoteIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenidoB = (java.util.List<?>) paginaB.get("content");
+        var contenidoB = (List<?>) paginaB.get("content");
         assertThat(contenidoB).hasSize(1);
     }
 
@@ -119,7 +120,7 @@ class LoteIntegrationTest extends IntegrationTestBase {
                 .body(new ParameterizedTypeReference<Map<String, Object>>() {});
 
         @SuppressWarnings("unchecked")
-        var contenido = (java.util.List<?>) pagina.get("content");
+        var contenido = (List<?>) pagina.get("content");
         assertThat(contenido).hasSize(1);
     }
 
